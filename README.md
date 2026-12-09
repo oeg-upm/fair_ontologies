@@ -127,22 +127,28 @@ If you want to change the out file path you can use the flag `-out`
 The metrics (i.e., conceptual description of what is being assessed) and tests (i.e., implementation of a metric) supported by the tool are available at [https://w3id.org/foops/catalog](https://w3id.org/foops/catalog), along with a detail description of their rationale and means of verification.
 
 ### API result specification
-FOOPS! supports two result specifications, due to legacy development. The endpoints:
+FOOPS! provides a machine-readable OpenAPI specification at `/v3/api-docs` and an interactive Swagger UI at `/swagger-ui/index.html#/` when the server is running.
+
+FOOPS! supports two response formats, due to legacy development:
+
+#### 1) Legacy assessment response (JSON)
+Endpoints:
 * [POST] /assessOntology and
 * [POST] /assessOntologyFile
 
-Follow the classic FOOPS! JSON format. To see an example, please see the [sample json file](./sample.json) in the code repository. This JSON is simple, but may be harder to debug.
+These endpoints return the classic FOOPS! JSON response, including fields such as `ontology_URI`, `ontology_title`, `ontology_license`, `overall_score`, and `checks`. For an example, see [sample.json](./sample.json). This JSON is simple, but may be harder to debug.
+
+#### 2) FTR response (JSON-LD)
 
 The endpoints:
-* [GET] /benchmarks/{identifier}
 * [GET] /tests
 * [GET] /tests/{identifier}
-* [GET] /metrics
 * [GET] /metrics/{identifier}
+* [GET] /benchmarks/{identifier}
 * [POST] /assess/resultset/{identifier}
 * [POST] /assess/test/{test_identifier}
 
-Follow the [FAIR test resource specification](https://w3id.org/ftr/), providing machine-readable metadata (JSON-LD) on all tests, metrics and groups of tests supported by FOOPS!
+These endpoints follow the [FAIR Test Results (FTR) specification](https://w3id.org/ftr/), providing machine-readable metadata and test results in JSON-LD.
 
 ## Expanding the list of supported persistent registries
 Test [FIND3](https://w3id.org/foops/test/FIND3) assesses whether an ontology complies to a certain URI scheme, based on persistent identifier registries like w3id.org or purl.org. However, your organization may issue persistent URIs too. If you would like us to add your registry scheme into the supported URI schemes, please [open an issue](https://github.com/oeg-upm/fair_ontologies/issues) describing the URI scheme you want to support in FOOPS! and a link to a policy page describing the intention of the organization to support the resources in the long term. A reviewer will check and add it into the tool.
