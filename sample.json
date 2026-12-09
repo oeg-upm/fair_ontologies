@@ -2,6 +2,7 @@
 "ontology_URI": "https://w3id.org/okn/o/sdm",
 "ontology_title": "The Software Description Ontology for Models",
 "ontology_license": "http://creativecommons.org/licenses/by/2.0/",
+"resource_found": "ontology",
 "overall_score":0.7794872,
 "checks":[
   {
