@@ -54,5 +54,5 @@ The test will fail otherwise.
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/FIND3> a dqv:Metric .
+<https://w3id.org/foops/metric/FIND3> a dqv:Metric, ftr:Metric .
 
