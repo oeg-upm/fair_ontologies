@@ -11,7 +11,7 @@
 @prefix dpv: <https://w3id.org/dpv#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
-<https://w3id.org/foops/metric/OM5.2> a dqv:Metric ;
+<https://w3id.org/foops/metric/OM5.2> a dqv:Metric, ftr:Metric ;
 	dcterms:identifier "https://w3id.org/foops/metric/OM5.2" ;
 	dcterms:title "Ontology declares detailed provenance metadata"@en ;
 	dcterms:description """ 

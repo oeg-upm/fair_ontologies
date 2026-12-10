@@ -11,7 +11,7 @@
 @prefix dpv: <https://w3id.org/dpv#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
-<https://w3id.org/foops/metric/FIND3> a dqv:Metric ;
+<https://w3id.org/foops/metric/FIND3> a dqv:Metric, ftr:Metric ;
 	dcterms:identifier "https://w3id.org/foops/metric/FIND3" ;
 	dcterms:title "Ontology in metadata registry"@en ;
 	rdfs:label "FIND3 metric: Ontology/vocabulary found in community registry"^^xsd:string ;

@@ -56,5 +56,5 @@ Otherwise, the test will fail (i.e., no license or rights are declared).
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/OM4.1> a dqv:Metric .
+<https://w3id.org/foops/metric/OM4.1> a dqv:Metric, ftr:Metric .
 
