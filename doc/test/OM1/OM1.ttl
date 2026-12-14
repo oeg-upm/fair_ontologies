@@ -60,5 +60,5 @@ The test will pass if all ontology metadata are present. The test will fail othe
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/OM1> a dqv:Metric .
+<https://w3id.org/foops/metric/OM1> a dqv:Metric, ftr:Metric .
 

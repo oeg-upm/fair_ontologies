@@ -54,5 +54,5 @@ The test wil fail if no terms are reused.
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/VOC2> a dqv:Metric .
+<https://w3id.org/foops/metric/VOC2> a dqv:Metric, ftr:Metric .
 

@@ -58,5 +58,5 @@ The test will pass if creator and creation date are present. The test will fail 
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/OM5.1> a dqv:Metric .
+<https://w3id.org/foops/metric/OM5.1> a dqv:Metric, ftr:Metric .
 

@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "validator_base": "http://localhost:8000",
+    "context_url": "https://w3id.org/ftr/context"
+  },
+  "calls": [
+    {
+      "name": "resultset-ALL",
+      "method": "POST",
+      "url": "https://foops.linkeddata.es/assess/resultset/ALL",
+      "json": { "resource_identifier": "https://w3id.org/example#" },
+      "validate": "testResultSet"
+    },
+    {
+      "name": "assess-test-PURL1",
+      "method": "POST",
+      "url": "https://foops.linkeddata.es/assess/test/PURL1",
+      "json": { "resource_identifier": "https://w3id.org/example#" },
+      "validate": "testResult"
+    },
+    {
+      "name": "catalogo-tests",
+      "url": "https://foops.linkeddata.es/tests",
+      "expand": "tests",
+      "validate": "test"
+    },
+    {
+    "name": "scoringAlgorithm-ALL",
+    "method": "POST",
+    "url": "https://foops.linkeddata.es/assess/scoringAlgorithm/ALL",
+    "json": { "resource_identifier": "https://w3id.org/example#" },
+    "validate": "benchmarkScore"
+    },
+    {
+      "name": "metrica-PURL1",
+      "url": "https://foops.linkeddata.es/metrics/PURL1",
+      "validate": "metric"
+    },
+    {
+      "name": "benchmark-ALL",
+      "url": "https://foops.linkeddata.es/benchmarks/ALL",
+      "validate": "benchmark"
+    }
+  ]
+}

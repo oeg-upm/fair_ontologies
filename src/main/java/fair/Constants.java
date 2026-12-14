@@ -661,6 +661,12 @@ public class Constants {
             "        \"@type\": \"http://www.w3.org/2001/XMLSchema#dateTime\",\n" +
             "        \"@value\": \"$RESULT_DATE\"\n" +
             "     },\n" +
+            "    \"wasGeneratedBy\": {\n" +
+            "       \"@type\": \"TestExecutionActivity\",\n" +
+            "       \"used\": {\n" +
+            "           \"@id\": \"$ORIGINAL_RESOURCE\"\n" +
+            "       }\n" +
+            "    },\n" +
             "    \"hadMember\": [" +
             "     $LIST_TEST_RESULTS" +
             "     ]" +
@@ -767,7 +773,10 @@ public class Constants {
         "    \"@type\": \"https://w3id.org/ftr#BenchmarkScore\",\n" +
         "    \"outputFromAlgorithm\": {\n" +
         "        \"@id\": \"https://w3id.org/foops/algorithm/$BENCHMARK_ID\",\n" +
-        "        \"@type\": \"https://w3id.org/ftr#ScoringAlgorithm\",\n" +
+        "        \"@type\": [\n" +
+        "            \"https://w3id.org/ftr#ScoringAlgorithm\",\n" +
+        "            \"http://www.w3.org/ns/dcat#DataService\"\n" +
+        "        ],\n" +
         "        \"title\": \"$BENCHMARK_TITLE\",\n" +
         "        \"description\": \"$BENCHMARK_DESCRIPTION\"\n" +
         "    },\n" +

@@ -54,5 +54,5 @@ The test uses the OWLAPI to load ontologies or vocabularies.
 <https://w3id.org/foops/repository> 
     foaf:homePage <https://github.com/oeg-upm/fair_ontologies> ;
     dcterms:description "Main repository for FOOPS! code and documentation"@en .
-<https://w3id.org/foops/metric/RDF1> a dqv:Metric ; 
+<https://w3id.org/foops/metric/RDF1> a dqv:Metric, ftr:Metric ;
     <http://semanticscience.org/resource/SIO_000234> <https://w3id.org/foops/test/RDF1> .

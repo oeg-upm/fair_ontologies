@@ -53,5 +53,5 @@ Otherwise, the test will fail, indicating the level of completeness found (i.e.,
     vcard:url <https://www.upm.es/> .
 <https://w3id.org/foops/repository>
 foaf:homePage <https://github.com/oeg-upm/fair_ontologies> .
-<https://w3id.org/foops/metric/VOC3> a dqv:Metric .
+<https://w3id.org/foops/metric/VOC3> a dqv:Metric, ftr:Metric .
 
