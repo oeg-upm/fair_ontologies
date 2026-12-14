@@ -17,6 +17,12 @@
         ]
     },
     {
+        "@id": "https://w3id.org/foops/test/FIND_3_BIS",
+        "@type": [
+            "https://w3id.org/ftr#Test"
+        ]
+    },
+    {
         "@id": "https://w3id.org/fair/principles/terms/A2",
         "@type": [
             "https://w3id.org/fair/principles/terms/FAIR-SubPrinciple"
@@ -232,12 +238,6 @@
             {
                 "@id": "https://oeg.fi.upm.es/"
             }
-        ]
-    },
-    {
-        "@id": "https://w3id.org/foops/test/FIND_3_BIS",
-        "@type": [
-            "https://w3id.org/ftr#Test"
         ]
     }
 ]
