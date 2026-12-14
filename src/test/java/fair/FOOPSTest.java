@@ -412,6 +412,23 @@ public class FOOPSTest {
         }
     }
 
+      @Test
+    public void testUri1ActionContainsOntologyUri() {
+        try {
+            ClassLoader classLoader = getClass().getClassLoader();
+            File is = new File(classLoader.getResource("ontology_100.ttl").getFile());
+            FOOPS f = new FOOPS(is.toString(), true);
+            Check_URI1_URIResolvable check = new Check_URI1_URIResolvable(f.getOntology());
+            check.check();
+            assertNotNull("Guidance should not be null", check.getGuidance());
+            assertTrue("Guidance should mention curl", check.getGuidance().contains("curl -sH"));
+            f.removeTemporaryFolders();
+        } catch (Exception e) {
+            logger.error("Could not load the resource file", e);
+            fail();
+        }
+    }
+
     /**
      * This test verifies that FIND_3_BIS produces valid JSON-LD with a non-null benchmark name,
      * fixing the Ostrails "Result parsing failed" error caused by CustomBenchmark not setting
@@ -434,9 +451,9 @@ public class FOOPSTest {
             logger.error("Could not run FIND_3_BIS benchmark name test", e);
             fail();
         }
-    }  
-          
-     /**  
+    }
+
+    /**
      * This test verifies that the benchmark score endpoint returns a valid
      * BenchmarkScore JSON-LD with the required fields (scoring algorithm feature)
      */
@@ -480,7 +497,7 @@ public class FOOPSTest {
             fail();
         }
     }
-  
+
     /**
      * VOC1 must pass for a SKOS vocabulary whose metadata (dc) lives in the
      * skos:ConceptScheme and that has no owl:Ontology node. Dani detected in issue 274
@@ -516,6 +533,23 @@ public class FOOPSTest {
             Check_VOC1_VocabReuseMetadata c = new Check_VOC1_VocabReuseMetadata(f.getOntology());
             c.check();
             assertEquals(Constants.ERROR, c.getStatus());
+            f.removeTemporaryFolders();
+        } catch (Exception e) {
+            logger.error("Could not load the resource file", e);
+            fail();
+        }
+    }
+
+    @Test
+    public void testVer2ActionContainsVersionIri() {
+        try {
+            ClassLoader classLoader = getClass().getClassLoader();
+            File is = new File(classLoader.getResource("ontology_100.ttl").getFile());
+            FOOPS f = new FOOPS(is.toString(), true);
+            Check_VER2_ResolvableVersionIRI check = new Check_VER2_ResolvableVersionIRI(f.getOntology());
+            check.check();
+            assertNotNull("Guidance should not be null", check.getGuidance());
+            assertTrue("Guidance should mention curl", check.getGuidance().contains("curl -sH"));
             f.removeTemporaryFolders();
         } catch (Exception e) {
             logger.error("Could not load the resource file", e);
