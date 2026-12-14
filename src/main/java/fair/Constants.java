@@ -188,7 +188,7 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
     public static final String OM3_GUIDANCE = "Add detailed metadata: DOI, publisher, logo, status, source, issued date. Same approach as OM2 with a more complete snippet.";
 
     //license
-    public static final String OM4_1 = "OM4_1";
+    public static final String OM4_1 = "OM4.1";
     public static String OM4_1_TITLE; // = "License availability";
     public static String OM4_1_DESC; // = "This check verifies if a license associated with the ontology";
     public static final String OM4_1_EXPLANATION_OK = "A license was found";
@@ -200,7 +200,7 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
          "<pre><code>dcterms:license &lt;https://creativecommons.org/licenses/by/4.0/&gt; .</code></pre>";
 
     //license_resolvable
-    public static final String OM4_2 = "OM4_2";
+    public static final String OM4_2 = "OM4.2";
     public static String OM4_2_TITLE; // = "License is resolvable";
     public static String OM4_2_DESC; // = "This check verifies if the ontology license is resolvable";
     public static final String OM4_2_EXPLANATION_OK = "License could be resolved";
@@ -211,7 +211,7 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
     "<pre><code>curl -sI $LICENSE_URI</code></pre>";
 
     //provenance
-    public static final String OM5_1 = "OM5_1";
+    public static final String OM5_1 = "OM5.1";
     public static String OM5_1_TITLE; // = "Basic provenance metadata";
     public static String OM5_1_DESC; // = "This check verifies if basic provenance is available for the ontology: " +
     // "[author, creation date]. This check also verifies whether [contributor, previous version] are present" +
@@ -221,7 +221,7 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
     public static final String OM5_1_REC_DOC = "https://www.w3.org/TR/swbp-vocab-pub/";
     public static final String OM5_1_GUIDANCE = "Add basic provenance: author and creation date. Optionally add contributor and previous version.";
 
-    public static final String OM5_2 = "OM5_2";
+    public static final String OM5_2 = "OM5.2";
     public static String OM5_2_TITLE; // = "Detailed provenance metadata";
     public static String OM5_2_DESC; // = "This check verifies if detailed provenance information is available " +
     // "for the ontology: [issued date, publisher]";
@@ -455,8 +455,11 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
             + "        This option is incompatible with -ontFile\n" ;
 
     // registries
-    public static final String LOV_ALL_VOCABS = "https://lov.linkeddata.es/dataset/lov/api/v2/vocabulary/list";
-    public static final String LOV_PREFIX_VOCAB = "https://lov.linkeddata.es/dataset/lov/api/v2/vocabulary/info?vocab=";
+    // former api
+//     public static final String LOV_ALL_VOCABS = "https://lov.linkeddata.es/dataset/lov/api/v2/vocabulary/list";
+//     public static final String LOV_PREFIX_VOCAB = "https://lov.linkeddata.es/dataset/lov/api/v2/vocabulary/info?vocab=";
+    public static final String LOV_ALL_VOCABS = "https://lov.linkeddata.es/dataset/api/v2/vocabulary/list";
+    public static final String LOV_PREFIX_VOCAB = "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab=";
     public static final String PREFIX_CC = "http://prefix.cc/";
 
     //to do: ontobee (http://www.ontobee.org/sparql), bioportal,
@@ -510,6 +513,8 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
     public static final String SKOS_CONCEPT_SCHEME = NS_SKOS +  "ConceptScheme";
     public static final String PROP_SKOS_PREF_LABEL = NS_SKOS +  "prefLabel";
     public static final String PROP_SKOS_PREF_DEFINITION = NS_SKOS +  "definition";
+
+    public static final String PROP_SKOS_IN_SCHEME = NS_SKOS + "inScheme";
 
     public static final String PROP_OBO_ALT_LABEL = "http://purl.obolibrary.org/obo/IAO_0000118";
 
@@ -874,6 +879,22 @@ public static final String OM2_GUIDANCE = "Add recommended metadata: NS Prefix, 
 //                "  {\"@id\": \""+URI2_URL+"\", \"title\": \""+URI2_TITLE+"\", \"description\": \""+URI2_DESC+"\", \"endpointURL:\"" + FOOPS_TESTS_ENDPOINT + URI2 + "\", \"isDefinedBy: {\"@id:\"" + URI2_URL + "\"}, \"landingPage: {\"@id:\"" + FOOPS_DOC_BASE_URL + URI2 + "/" + URI2 + ".html\"}}\n" +
 //                "]";
         }
+
+    public static String JSON_LD_BENCHMARK_SCORE_TEMPLATE =
+        "{\n" + FTR_CONTEXT +
+        "    \"@id\": \"$SCORE_ID\",\n" +
+        "    \"@type\": \"https://w3id.org/ftr#BenchmarkScore\",\n" +
+        "    \"outputFromAlgorithm\": {\n" +
+        "        \"@id\": \"https://w3id.org/foops/algorithm/$BENCHMARK_ID\",\n" +
+        "        \"@type\": \"https://w3id.org/ftr#ScoringAlgorithm\",\n" +
+        "        \"title\": \"$BENCHMARK_TITLE\",\n" +
+        "        \"description\": \"$BENCHMARK_DESCRIPTION\"\n" +
+        "    },\n" +
+        "    \"value\": \"$SCORE_VALUE\",\n" +
+        "    \"log\": \"$SCORE_LOG\",\n" +
+        "    \"scoredTestResults\": $TEST_RESULT_SET_LIST \n" +
+        "}\n";
+
   
 }
 
