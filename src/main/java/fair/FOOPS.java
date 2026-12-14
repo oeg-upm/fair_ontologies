@@ -211,7 +211,7 @@ public class FOOPS {
         template = template.replace("$RESULT_TITLE",
                 "Output from running test: "+check.getAbbreviation()+" ("+ check.getId()+")");
         template = template.replace("$TEST_VERSION", Constants.FOOPS_TEST_VERSION);
-        template = template.replace("$RESULT_DATE",""+new Date().toString());
+        template = template.replace("$RESULT_DATE", java.time.Instant.now().toString());
         template = template.replace("$RESULT_VALUE",check.getStatus());// Status should be consistent with pass/fail
         float completion = (float) (check.getTotal_passed_tests() * 100) /check.getTotal_tests_run();
         template = template.replace("$RESULT_COMPLETION",""+completion);
@@ -252,7 +252,7 @@ public class FOOPS {
         resultSet = resultSet.replace("$RESULT_TITLE",
                 "Results from running FOOPS! tests for benchmark: "+checksToRun.getName());
         resultSet = resultSet.replace("$TEST_VERSION", Constants.FOOPS_TEST_VERSION);
-        resultSet = resultSet.replace("$RESULT_DATE",""+new Date().toString());
+        resultSet = resultSet.replace("$RESULT_DATE", java.time.Instant.now().toString());
         return resultSet;
     }
 
