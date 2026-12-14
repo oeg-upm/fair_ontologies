@@ -17,27 +17,6 @@
         ]
     },
     {
-        "@id": "https://ror.org/03n6nwv02",
-        "@type": [
-            "http://www.w3.org/2006/vcard/ns#Organization"
-        ],
-        "http://purl.org/dc/terms/identifier": [
-            {
-                "@value": "https://ror.org/02h3v0f81"
-            }
-        ],
-        "http://www.w3.org/2000/01/rdf-schema#label": [
-            {
-                "@value": "Universidad Politécnica de Madrid"
-            }
-        ],
-        "http://www.w3.org/2006/vcard/ns#url": [
-            {
-                "@id": "https://www.upm.es/"
-            }
-        ]
-    },
-    {
         "@id": "https://w3id.org/foops/test/VOC4",
         "@type": [
             "https://w3id.org/ftr#Test",
@@ -155,9 +134,24 @@
         ]
     },
     {
-        "@id": "https://w3id.org/foops/metric/VOC4",
+        "@id": "https://ror.org/03n6nwv02",
         "@type": [
-            "http://www.w3.org/ns/dqv#Metric"
+            "http://www.w3.org/2006/vcard/ns#Organization"
+        ],
+        "http://purl.org/dc/terms/identifier": [
+            {
+                "@value": "https://ror.org/02h3v0f81"
+            }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+            {
+                "@value": "Universidad Politécnica de Madrid"
+            }
+        ],
+        "http://www.w3.org/2006/vcard/ns#url": [
+            {
+                "@id": "https://www.upm.es/"
+            }
         ]
     },
     {
@@ -200,6 +194,12 @@
                 "@type": "http://www.w3.org/2001/XMLSchema#string",
                 "@value": "R1"
             }
+        ]
+    },
+    {
+        "@id": "https://w3id.org/foops/metric/VOC4",
+        "@type": [
+            "http://www.w3.org/ns/dqv#Metric"
         ]
     },
     {
