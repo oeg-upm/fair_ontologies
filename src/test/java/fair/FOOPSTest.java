@@ -412,6 +412,7 @@ public class FOOPSTest {
         }
     }
 
+    
     /**
      * This test verifies that FIND_3_BIS produces valid JSON-LD with a non-null benchmark name,
      * fixing the Ostrails "Result parsing failed" error caused by CustomBenchmark not setting
@@ -436,10 +437,10 @@ public class FOOPSTest {
         }
     }  
           
-     /**  
-     * This test verifies that the benchmark score endpoint returns a valid
-     * BenchmarkScore JSON-LD with the required fields (scoring algorithm feature)
-     */
+    /**  
+    * This test verifies that the benchmark score endpoint returns a valid
+    * BenchmarkScore JSON-LD with the required fields (scoring algorithm feature)
+    */
     @Test
     public void testExportBenchmarkScore() {
         try {
@@ -522,5 +523,23 @@ public class FOOPSTest {
             fail();
         }
     }
-
+  
+      /**
+     * This test verifies that void:uriSpace is recognized
+     * as an alternative to vann:preferredNamespaceUri for the namespace URI.
+     */
+    @Test
+     public void testVoidUriSpaceRecognized(){
+        try {
+            ClassLoader classLoader = getClass().getClassLoader();
+            File is = new File(classLoader.getResource("test_void_urispace.ttl").getFile());
+            FOOPS f = new FOOPS(is.toString(), true);
+            assertEquals("http://example.org/test_void#", f.getOntology().getNamespaceUri());
+            assertTrue(f.getOntology().getSupportedMetadata().contains(Constants.FOOPS_NS_URI));
+            f.removeTemporaryFolders();
+        } catch (Exception e) {
+            logger.error("Could not load the resource file", e);
+            fail();
+        }
+    }
 }
