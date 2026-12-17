@@ -156,9 +156,23 @@ public class FOOPS {
         if (this.ontology.isSKOS()){
             isOntology = "skos";
         }
-        String out = "{\n\"ontology_URI\": \""+this.ontology.getOntologyURI()+"\",\n" +
+
+        String parsingError = "";
+        if (this.ontology.getParsingError() != null && !"".equals(this.ontology.getParsingError())) {
+            parsingError = "\"parsing_error\": \"" + Utils.escapeJson(this.ontology.getParsingError()) + "\",\n";
+        }
+
+        String ontologyUri = "unknown";
+        if ("".equals(parsingError)
+                && this.ontology.getOntologyURI() != null
+                && !"".equals(this.ontology.getOntologyURI())) {
+            ontologyUri = this.ontology.getOntologyURI();
+        }
+
+        String out = "{\n\"ontology_URI\": \""+Utils.escapeJson(ontologyUri)+"\",\n" +
                 title +
                 license +
+                parsingError +
                 "\"resource_found\":\""+isOntology+"\",\n" +
                 "\"overall_score\":"+this.getTotalScore()+",\n" +
                 "\"checks\":";

@@ -42,6 +42,13 @@ function run(object) {
     loadResults();
 
     showResults();
+    if (result.parsing_error) {
+      var errorBlock = document.querySelector("#error");
+      errorBlock.className = "alert alert-danger my-4";
+      errorBlock.setAttribute("role", "alert");
+      errorBlock.textContent = "Error when parsing the ontology: " + result.parsing_error;
+      errorBlock.style.display = "block";
+    }
   }else{
     showError()
   }
@@ -61,12 +68,13 @@ function showResults() {
 }
 
 function showError() {
-  // Esconde resultados
+  // hide results
   var resultBlock = document.querySelector("#test-results");
   resultBlock.style.display = "none";
 
-  // Muestra error
+  // show error
   var resultBlock = document.querySelector("#error");
+  resultBlock.className = "alert alert-danger my-4"
   resultBlock.style.display = "block";
 
 }

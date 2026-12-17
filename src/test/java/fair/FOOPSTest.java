@@ -15,9 +15,27 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import static org.junit.Assert.*;
 
+import entities.Ontology;
+
 public class FOOPSTest {
     Logger logger = LoggerFactory.getLogger(FOOPSController.class);
 
+
+    @Test
+    public void invalidTurtleIsRejected() throws Exception {
+        String ttl = String.join("\n",
+            "@prefix faia_ont: <https://w3id.org/liccium/faia/ont/> .",
+            "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
+            "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
+            "",
+            "owl:imports <https://w3id.org/liccium/faia/ont> .",
+            "skos:hasTopConcept faia_ont:ActivityCode,faia_ont:FaiaFlag .");
+        Path f = Files.createTempFile("invalid", ".ttl");
+        Files.writeString(f, ttl);
+        Ontology o = new Ontology(f.toString(), true, Files.createTempDirectory("foops"));
+        assertNotNull(o.getParsingError());
+        assertNull(o.getOntologyModel());
+    }
     /**
      * This test verifies that the 61 concepts in the conceptual_mapping vocabulary are documented.
      * The test uses skos for descriptions.
@@ -190,17 +208,22 @@ public class FOOPSTest {
      * This test tries to load an ontology with errors (should fail)
      */
     @Test
-    public void testOntologyWithErrors(){
-        try {
-            ClassLoader classLoader = getClass().getClassLoader();
-            File is = new File(classLoader.getResource("test_onto_with_errors.ttl").getFile());
-            FOOPS f = new FOOPS(is.toString(), true);
-            assertEquals(null,f.getOntology().getOntologyModel());
-            f.removeTemporaryFolders();
-        } catch (Exception e) {
-            logger.error("Could not load the resource file");
-            fail();
-        }
+    public void testOntologyWithErrors() throws Exception {
+        File is = new File(getClass().getClassLoader().getResource("test_onto_with_errors.ttl").getFile());
+        FOOPS f = new FOOPS(is.toString(), true);
+        assertNotNull(f.getOntology().getParsingError());
+        assertNull(f.getOntology().getOntologyModel());
+        f.removeTemporaryFolders();
+        // try {
+        //     ClassLoader classLoader = getClass().getClassLoader();
+        //     File is = new File(classLoader.getResource("test_onto_with_errors.ttl").getFile());
+        //     FOOPS f = new FOOPS(is.toString(), true);
+        //     assertEquals(null,f.getOntology().getOntologyModel());
+        //     f.removeTemporaryFolders();
+        // } catch (Exception e) {
+        //     logger.error("Could not load the resource file");
+        //     fail();
+        // }
     }
 
     /**

@@ -32,6 +32,7 @@ import server.FileTooLargeException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.nio.file.Path;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -77,6 +78,7 @@ public class Ontology {
     private final ArrayList<String> terms; // all terms
     private final ArrayList<String> termsWithDescription;
     private boolean isSKOS = false;
+    private String parsingError;
 
     /**
      * Ontology class constructor
@@ -101,7 +103,7 @@ public class Ontology {
             logger.info("Ontology URI to assess: "+ontologyURI);
         }catch(FileTooLargeException e) {
             throw e;
-        }
+        } 
         catch(Exception e){
             logger.error("Could not load the ontology: " + e.getMessage());
         }
@@ -669,6 +671,10 @@ public class Ontology {
         return ontologyURI;
     }
 
+    public String getParsingError() {
+        return parsingError;
+    }
+
     public Document getHtmlDocumentation() {
         return htmlDocumentation;
     }
@@ -848,16 +854,29 @@ public class Ontology {
             }
         });
 
-
         OWLOntologyLoaderConfiguration loadingConfig = new OWLOntologyLoaderConfiguration();
         loadingConfig = loadingConfig.setMissingImportHandlingStrategy(MissingImportHandlingStrategy.SILENT);
         loadingConfig = loadingConfig.setFollowRedirects(false);
 
         logger.info("Parsing type: "+loadingConfig.isStrict());
 
-        this.ontologyModel = manager.loadOntologyFromOntologyDocument(
-                new StreamDocumentSource(new FileInputStream(ontologyFile), IRI.create(pathOrURI)),
-                loadingConfig
-        );
+        try {
+            this.ontologyModel = manager.loadOntologyFromOntologyDocument(
+                    new StreamDocumentSource(new FileInputStream(ontologyFile), IRI.create(pathOrURI)),
+                    loadingConfig
+            );
+        } catch (OWLOntologyCreationException e) {
+            this.parsingError = "The ontology could not be parsed: " + e.getMessage();
+            logger.error(this.parsingError);
+            return;
+        }
+        if (this.ontologyModel.getOntologyID().getOntologyIRI()
+                .filter(iri -> iri.toString().equals("http://purl.obolibrary.org/obo/TEMP"))
+                .isPresent()) {
+            this.parsingError = "The ontology could not be parsed (invalid syntax).";
+            logger.error(this.parsingError);
+            this.ontologyModel = null;
+            return;
+        }
     }
 }
