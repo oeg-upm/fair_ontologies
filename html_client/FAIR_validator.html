@@ -33,9 +33,9 @@
     <script>
         $(document).ready(function(){
           $('#loader').hide();
-          $('#run_button').click(function(){
+          $('.run-btn').click(function(){
             $('#loader').show();
-            $('#run_button').hide();
+            $('.run-btn').prop('disabled', true);
             const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB 
             const selected = document.querySelector('.selector.active');
             // console.log("Selected:", selected.id); 
@@ -50,18 +50,18 @@
                         contentType:"application/json; charset=utf-8",
                         success: function(data, status){
                             $('#loader').hide();
-                            $('#run_button').show();
+                            $('.run-btn').prop('disabled', false);
                             run(data)
                             console.log("ontology received correctly");
                         }
                     }).fail(function (jqXHR, textStatus, error) {
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         alert('Error when contacting the server!' );
                     });
                 }else{
                     $('#loader').hide();
-                    $('#run_button').show();
+                    $('.run-btn').prop('disabled', false);
                     alert('Please enter a valid ontology URI' );
                 }
             }
@@ -73,13 +73,13 @@
                     if(!file){
                         alert('A file has not been selected');
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         return;
                     }
                     if (file.size > MAX_FILE_SIZE) {
                         alert('File to assess is too big');
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         return;
                     }
                     var formData = new FormData();
@@ -92,17 +92,17 @@
                         contentType: false,
                         success: function(data, status){
                             $('#loader').hide();
-                            $('#run_button').show();
+                            $('.run-btn').prop('disabled', false);
                             run(data);
                         }
                     }).fail(function (jqXHR, textStatus, error) {
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         alert('Error when contacting the server!');
                     });
                 }else{
                     $('#loader').hide();
-                    $('#run_button').show();
+                    $('.run-btn').prop('disabled', false);
                     alert('Please input a valid file' );
                 }
             }
@@ -114,6 +114,8 @@
                 var file = new File([blob], "ontology.owl", { type: "text/plain" });
                 if (file.size > MAX_FILE_SIZE) {
                     alert('The code entered is too long. Please insert a shorter ontology (< 20mb)');
+                    $('#loader').hide();
+                    $('.run-btn').prop('disabled', false);
                     return;
                 }
 
@@ -126,18 +128,18 @@
                     contentType: false,
                     success: function(data, status){
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         run(data);
                     }
                     }).fail(function (jqXHR, textStatus, error) {
                         $('#loader').hide();
-                        $('#run_button').show();
+                        $('.run-btn').prop('disabled', false);
                         alert('Error when contacting the server!');
                     });
 
                 }else{
                     $('#loader').hide();
-                    $('#run_button').show();
+                    $('.run-btn').prop('disabled', false);
                     alert('Please enter some ontology code' );
                 }
             }
@@ -240,9 +242,9 @@
 
                     <!-- Input from URI-->
                     <div id="URI" class="row selector-content mt-3" style="display: flex">
-
-                        <div class="col-12 center">
-                            <input id="URI_input" class="input-1" placeholder="Enter an ontology URI...">
+                        <div class="col-12 d-flex align-items-center" style="gap:10px;">
+                            <input id="URI_input" class="input-1" placeholder="Enter an ontology URI..." style="width:auto; flex:1;">
+                            <button class="run px-4 run-btn">RUN</button>
                         </div>
                         <div id="example" class="col-12 texto6">
                             <br>
@@ -251,27 +253,30 @@
                             </p>
                         </div>
                     </div>
+
                     <!-- Input from code -->
                     <div id="Code" class="row selector-content mt-3" style="display: none">
-                        <div class="col-12 center">
-                            <textarea id="Code_input" class="input-2" placeholder="Paste here your ontology code"></textarea>
-                            <script type="text/javascript">
-                                //Creo un evento para cuando haya un cambio se haga mas grande el elemento
-                                document.getElementById("Code_input").addEventListener("input", () => {
-                                    let infoDiv = document.getElementById("divInfo");
-                                    infoDiv.style.height = "600px";
-
-                                    let textArea = document.getElementById("Code_input");
-                                    textArea.style.height = "500px";
-
-                                    //Si no hay nada dentro actualizo los parametros
-                                    if (textArea.value == "") {
-                                        textArea.style.height = "";
-                                        infoDiv.style.height = "";
-                                    }
-                                })
-                            </script>
+                        <div class="col-12 d-flex align-items-end" style="gap:10px;">
+                            <textarea id="Code_input" class="input-2" placeholder="Paste here your ontology code" style="width:auto; flex:1;"></textarea>
+                            <button class="run px-4 run-btn">RUN</button>
                         </div>
+                        <script type="text/javascript">
+                            //Creo un evento para cuando haya un cambio se haga mas grande el elemento
+                            document.getElementById("Code_input").addEventListener("input", () => {
+                                let infoDiv = document.getElementById("divInfo");
+                                infoDiv.style.height = "600px";
+
+                                let textArea = document.getElementById("Code_input");
+                                textArea.style.height = "500px";
+
+                                //Si no hay nada dentro actualizo los parametros
+                                if (textArea.value == "") {
+                                    textArea.style.height = "";
+                                    infoDiv.style.height = "";
+                                }
+                            })
+                        </script>
+
                         <div id="clarification" class="col-12 texto6">
                             <p>
                                 Note: This mode does not run accessibility tests. 
@@ -281,8 +286,9 @@
 
                     <!-- Input from file -->
                     <div id="File" class="row selector-content mt-3" style="display: none">
-                        <div class="col-12">
-                            <input id="File_input" class="input-1" type="file" placeholder="Drag and drop the file to upload here">
+                       <div class="col-12 d-flex align-items-center" style="gap:10px;">
+                            <input id="File_input" class="input-1" type="file" placeholder="Drag and drop the file to upload here" style="width:auto; flex:1;">
+                            <button class="run px-4 run-btn">RUN</button>
                         </div>
                         
                         <div id="clarification2" class="col-12 texto6">
@@ -295,20 +301,9 @@
                 </div>
             </div>
         </div>
-
-        <!-- Boton RUN -->
-        <div class="row justify-content-center mt-4">
-            <button class="run px-5" id="run_button">RUN</button>
-            <div id='loader'>
-              <img src="assets/croisant_mini.gif"/>
-            </div>
+        <div id="loader" class="row justify-content-center mt-4" style="display:none;">
+            <img src="assets/croisant_mini.gif"/>
         </div>
-
-
-
-
-
-
 
         <!-- RESULTADOS -->
         <div id="test-results" style="display: none;" class="row mb-5">

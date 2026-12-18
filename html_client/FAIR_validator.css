@@ -257,6 +257,11 @@ input::placeholder {
   color: #ffffff;
 }
 
+.run:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
   dl {
     padding: 0.5em;
   }
